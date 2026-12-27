@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<noscript><style>.reveal,.three>*{opacity:1!important;transform:none!important;translate:0!important;scale:1!important}.reveal h2,.ln{clip-path:none!important}</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fatima Shaikh — Developer Portfolio</title>
+<meta name="claude:search" content="Developer portfolio for Fatima Shaikh in blush, plum and lavender. Visitors can try a small Kanban board, see a featured project and write a message.">
+<meta name="description" content="Fatima Shaikh’s portfolio: a React and TypeScript project and GitHub work.">
+<meta property="og:title" content="Fatima Shaikh — Developer Portfolio">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf4f4;--ink:#3b2038;--soft:#70536b;--rose:#a63f68;--on:#fff;--blush:#f3cfd8;--lav:#d9d0f0;--glass:rgba(255,255,255,.58);--line:rgba(59,32,56,.14);box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#22121f;--ink:#f8e9ee;--soft:#c9aec2;--rose:#f09ab8;--on:#33101f;--blush:#60294a;--lav:#3e3362;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#22121f;--ink:#f8e9ee;--soft:#c9aec2;--rose:#f09ab8;--on:#33101f;--blush:#60294a;--lav:#3e3362;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1rem/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(3.2rem,9vw,6.5rem)}h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1.5rem}h3{font-size:1.5rem}
+a{color:inherit}:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.blob{position:fixed;z-index:-1;width:45vmax;height:45vmax;border-radius:50%;filter:blur(70px);background:var(--blush);top:-12vmax;right:-10vmax;animation:drift 16s ease-in-out infinite alternate}
+.blob+.blob{background:var(--lav);top:auto;right:auto;bottom:-15vmax;left:-12vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate(-6vmax,7vmax) scale(1.15)}}
+#glow{position:fixed;z-index:-1;width:20rem;height:20rem;margin:-10rem;left:0;top:0;border-radius:50%;background:radial-gradient(var(--blush),transparent 68%);pointer-events:none;opacity:0;transition:transform .25s ease-out}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.6rem max(1rem,calc(50% - 34rem));backdrop-filter:blur(16px);background:var(--glass)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--bg);z-index:9}
+nav b{font:1.3rem Fraunces,serif}nav ul{display:flex;gap:1.4rem;list-style:none;padding:0}nav ul a{text-decoration:none;display:block;padding:.6rem 0}nav ul a:hover{color:var(--rose)}
+#menu{display:none}
+section,footer{max-width:68rem;margin:auto;padding:5rem 1rem}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;min-height:80vh}
+.hero>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}.hero>*+*{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.lead{font-size:1.2rem;color:var(--soft);margin:1.2rem 0 2rem;max-width:32rem}
+.btn{display:inline-block;border:1px solid var(--rose);border-radius:99px;padding:.7rem 1.5rem;margin:0 .5rem .5rem 0;font:700 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer;background:var(--rose);color:var(--on);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px var(--rose)}.ghost{background:transparent;color:var(--ink)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:1.5rem;backdrop-filter:blur(14px);padding:1.5rem}
+small{color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.chips button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:99px;padding:.6rem 1.2rem;margin:0 .4rem .6rem 0;font:500 1rem Manrope,sans-serif;cursor:pointer;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--rose);color:var(--on)}
+.card{transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-6px);border-color:var(--rose)}
+.card p,.card ul{margin:.8rem 0 1.2rem;padding-left:0}.card li{margin-left:1.1rem}
+label{display:block;font-weight:700;margin-top:.8rem}
+input,select,textarea{width:100%;padding:.75rem;border-radius:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+form .btn{margin-top:1rem}output{display:block;margin-top:1rem;font-weight:700;min-height:1.6em}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}section{padding:3.5rem 1rem}
+#menu{display:block;margin:0}nav ul{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:1rem;background:var(--bg);border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+#bar{position:fixed;top:env(safe-area-inset-top,0);left:0;height:4px;width:100%;background:var(--rose);transform-origin:0 0;transform:scaleX(0);z-index:10}
+.marquee{overflow:hidden;padding:1.2rem 0;border-block:1px solid var(--line);white-space:nowrap}.marquee div{display:inline-block;animation:slide 22s linear infinite;font:1.8rem Fraunces,serif}.marquee span{margin-right:3rem}.marquee span::after{content:'✦';color:var(--rose);margin-left:3rem}.marquee:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}.three>*{transition:opacity .7s,translate .7s;opacity:0;translate:0 2.5rem}.in .three>*{opacity:1;translate:0}.three>*:nth-child(2){transition-delay:.15s}.three>*:nth-child(3){transition-delay:.3s}.three>*:nth-child(4){transition-delay:.45s}
+.reveal h2{clip-path:inset(0 100% 0 0);transition:clip-path 1s .2s}.reveal.in h2{clip-path:inset(0)}
+@media(prefers-reduced-motion:reduce){.reveal h2{clip-path:none}.three>*{opacity:1;translate:0}.marquee{white-space:normal}}
+.word{color:var(--rose);display:inline-block;animation:rise .5s both}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;padding-block:2rem}.stats b{display:block;font:3.5rem/1.1 Fraunces,serif;color:var(--rose)}
+details{border-bottom:1px solid var(--line);padding:1rem 0}summary{cursor:pointer;font-weight:700;font-size:1.15rem}details[open] p{animation:rise .4s;color:var(--soft);margin-top:.6rem}
+.hero{position:relative;isolation:isolate}#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;animation:none;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);width:100vw;left:calc(50% - 50vw)}
+h1 span{display:inline-block;animation:letter .9s cubic-bezier(.16,1,.3,1) both;white-space:pre}@keyframes letter{from{opacity:0;translate:0 .5em;filter:blur(8px)}}
+.card{position:relative;overflow:hidden}.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(16rem circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--rose) 16%,transparent),transparent 70%);opacity:0;transition:opacity .35s}.card:hover::after{opacity:1}
+.reveal{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+body{font-size:1.0625rem;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1{font-size:clamp(3.6rem,10vw,7.4rem);line-height:1;letter-spacing:-.035em}h2{font-size:clamp(2.2rem,5.5vw,3.6rem);text-wrap:balance}
+h1 span span{animation-name:letter,shimmer;animation-duration:.9s,5s;animation-iteration-count:1,infinite}@keyframes shimmer{50%{color:var(--rose)}}
+.stats>div{transition:translate .3s}.stats>div:hover{translate:0 -6px}
+@media(prefers-reduced-motion:reduce){h1 span span{animation:none}}
+.stats{grid-template-columns:1fr 1fr}
+nav,footer{width:min(68rem,calc(100% - 1.5rem));margin-inline:auto;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 40px -18px rgba(59,32,56,.45)}
+nav{top:calc(env(safe-area-inset-top,0px) + .75rem);margin-top:.75rem;padding:.5rem .7rem .5rem 1.4rem;border-radius:99px}
+nav ul a{padding:.5rem .8rem;border-radius:99px;transition:background .25s}nav ul a:hover{background:color-mix(in srgb,var(--rose) 16%,transparent)}nav ul{gap:.25rem}
+#menu{margin:0}
+footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.5rem 2rem;border-radius:2rem;margin-bottom:1rem}footer b{font:600 1.3rem Fraunces,serif}footer a{display:inline-block;padding:.5rem .7rem;text-decoration:none}footer a:hover{color:var(--rose)}
+@media(max-width:760px){nav ul.open{inset:calc(100% + .5rem) 0 auto;border:1px solid var(--line);border-radius:1.5rem;background:var(--bg)}}
+.btn{position:relative;overflow:hidden;border:0;padding:.85rem 1.7rem;background:linear-gradient(120deg,#a63f68,#7c58b0,#a63f68);background-size:200%;color:#fff;box-shadow:0 10px 24px -12px #a63f68;transition:background-position .6s,translate .2s,transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.btn::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transition:left .7s}
+.btn:hover{background-position:100%;transform:translateY(-4px) scale(1.03);box-shadow:0 18px 32px -12px #a63f68}.btn:hover::after{left:130%}.btn:active{transform:scale(.95)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--rose);box-shadow:none}
+.card{transition:transform .3s,box-shadow .3s,border-color .3s}.card:hover{box-shadow:0 26px 44px -22px var(--rose)}
+.three>*{scale:.8;transition:opacity .6s,translate .7s cubic-bezier(.3,1.7,.5,1),scale .7s cubic-bezier(.3,1.7,.5,1),transform .3s,box-shadow .3s}.in .three>*{scale:1}
+@media(prefers-reduced-motion:reduce){.three>*{scale:1}}
+nav,footer{border:2px solid transparent;background:linear-gradient(110deg,color-mix(in srgb,var(--blush) 72%,transparent),color-mix(in srgb,var(--lav) 72%,transparent)) padding-box,linear-gradient(110deg,#e06c98,#8d6bd0,#f3b4c8,#e06c98) border-box;background-size:100% 100%,300% 100%;animation:edge 8s linear infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 28px -6px color-mix(in srgb,var(--rose) 60%,transparent),0 18px 40px -20px #3b2038;-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%)}
+@keyframes edge{to{background-position:0 0,300% 0}}
+nav ul a.on{background:var(--rose);color:var(--on)}
+.btn{display:inline-flex;align-items:center;justify-content:center}.btn::before{content:'\2192';order:2;width:0;opacity:0;overflow:hidden;transition:width .3s,opacity .3s,margin .3s}.btn:hover::before,.btn:focus-visible::before{width:1em;opacity:1;margin-left:.5rem}#menu::before{display:none}
+.hero .btn:not(.ghost){animation:ring 2.4s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 rgba(166,63,104,.6)}70%,100%{box-shadow:0 0 0 14px rgba(166,63,104,0)}}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;animation:rip .6s ease-out forwards}@keyframes rip{to{scale:12;opacity:0}}
+.scene{position:relative;min-width:0;padding:2.5rem .5rem}
+.liquid{position:absolute;inset:0;margin:auto;width:85%;aspect-ratio:1;max-height:100%;background:linear-gradient(135deg,#e06c98,#8d6bd0,#f3b4c8);filter:blur(28px);opacity:.55;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:melt 9s ease-in-out infinite alternate}
+@keyframes melt{50%{border-radius:65% 35% 38% 62%/60% 55% 45% 40%;rotate:90deg}to{border-radius:38% 62% 45% 55%/35% 62% 38% 65%;rotate:180deg}}
+.win{position:relative;border-radius:1.4rem;background:rgba(34,18,31,.88);color:#f8e9ee;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 60px -25px #22121f;backdrop-filter:blur(16px);animation:float 6s ease-in-out infinite alternate}
+.winbar{display:flex;gap:.45rem;align-items:center;padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.12)}.winbar i{width:.7rem;height:.7rem;border-radius:50%;background:#f09ab8}.winbar i+i{background:#f3cfd8}.winbar i+i+i{background:#b7a6ee}.winbar small{margin-left:.6rem;color:#c9aec2}
+.win pre{margin:0;padding:1.2rem;overflow-x:auto;font:500 .92rem/2 ui-monospace,Consolas,monospace}.win em{font-style:normal;color:#b7a6ee}.win em.k{color:#f09ab8}
+.ln{display:block;width:max-content;clip-path:inset(0 100% 0 0)}.in .ln{animation:type .5s steps(24) var(--d) forwards}@keyframes type{to{clip-path:inset(0)}}
+.ln:last-child::after{content:'';display:inline-block;width:.5rem;height:1.1em;margin-left:.3rem;vertical-align:middle;background:#f09ab8;animation:blink 1s steps(2) infinite}@keyframes blink{to{opacity:0}}
+.float{position:absolute;padding:.45rem 1rem;border-radius:99px;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(120deg,#a63f68,#7c58b0);box-shadow:0 12px 24px -10px #a63f68;animation:float 4s ease-in-out infinite alternate}
+.f1{top:.5rem;left:0}.f2{top:1rem;right:0;animation-delay:-1.5s}.f3{bottom:.6rem;right:12%;animation-delay:-3s}
+@keyframes float{to{translate:0 -12px}}
+@media(prefers-reduced-motion:reduce){.ln{clip-path:none}}
+.deck{position:relative;height:23rem;perspective:1200px}
+.leaf{position:absolute;left:50%;top:1rem;width:min(16rem,70%);height:20rem;margin-left:calc(min(16rem,70%)/-2);display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:1.6rem;text-align:left;border:1px solid rgba(255,255,255,.35);border-radius:1.8rem;cursor:pointer;color:#fff;font:inherit;overflow:hidden;background:linear-gradient(160deg,var(--c),#2d1830);box-shadow:0 30px 50px -25px #22121f;transform-origin:50% 120%;transition:transform .45s cubic-bezier(.3,1.4,.4,1),opacity .3s;z-index:calc(4 - var(--p));transform:translateX(calc(var(--p)*2.2rem)) translateZ(calc(var(--p)*-60px)) rotate(calc(var(--p)*5deg));opacity:calc(1 - var(--p)*.13)}
+.leaf span{position:absolute;top:.6rem;left:1.4rem;font:600 5.5rem Fraunces,serif;opacity:.35}.leaf b{font:600 2rem Fraunces,serif}.leaf small{color:#f8e9ee;font-size:1rem}
+.leaf::after{content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);animation:gleam 5s ease-in-out infinite}@keyframes gleam{from{translate:-60% 0}60%,to{translate:60% 0}}
+.leaf.out{transform:translateX(-75%) rotate(-14deg);z-index:6}
+.deck{overflow-x:clip}@media(max-width:760px){.leaf{left:40%;width:min(15rem,62%);margin-left:calc(min(15rem,62%)/-2)}}
+.profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.profile-fact{padding:1.2rem}.profile-fact b{display:block;color:var(--rose);margin-bottom:.25rem}
+.contact-list{display:grid;gap:.8rem}.contact-list a,.contact-list p{margin:0}.contact-list .glass{padding:1rem}
+.chat-launch{position:fixed;right:1.25rem;bottom:1.25rem;z-index:20;width:3.8rem;height:3.8rem;border-radius:50%;border:0;background:linear-gradient(135deg,var(--rose),#7c58b0);color:#fff;font-size:1.45rem;box-shadow:0 16px 35px -12px var(--rose);cursor:pointer}
+.chat-panel{position:fixed;right:1.25rem;bottom:5.8rem;z-index:21;width:min(23rem,calc(100vw - 2rem));height:min(34rem,calc(100vh - 8rem));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:1.5rem;background:var(--glass);backdrop-filter:blur(24px);box-shadow:0 24px 60px -20px #22121f;transform:translateY(1rem) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+.chat-panel.open{transform:none;opacity:1;pointer-events:auto}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-bottom:1px solid var(--line)}.chat-head b{font-family:Fraunces,serif}.chat-close{width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:var(--line);color:var(--ink);cursor:pointer}
+.chat-messages{flex:1;overflow:auto;padding:1rem}.chat-message{max-width:86%;margin:.55rem 0;padding:.7rem .85rem;border-radius:1rem;font-size:.92rem;line-height:1.45}.chat-message.bot{background:var(--lav);border-bottom-left-radius:.25rem}.chat-message.user{margin-left:auto;background:var(--rose);color:var(--on);border-bottom-right-radius:.25rem}
+.chat-form{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--line)}.chat-form input{min-width:0}.chat-form button{flex:none;width:3rem;border:0;border-radius:.8rem;background:var(--rose);color:var(--on);cursor:pointer}
+@media(max-width:760px){.profile-facts{grid-template-columns:1fr}.chat-launch{right:.8rem;bottom:.8rem}.chat-panel{right:.8rem;bottom:5.2rem}}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="blob"></div><div id="glow"></div>
+<nav aria-label="Main"><b>Fatima Shaikh</b>
+<button id="menu" class="btn ghost" aria-expanded="false" aria-controls="links">Menu</button>
+<ul id="links"><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#objectives">Objective</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Contribution</a></li><li><a href="#projects">Projects</a></li><li><a href="#github">GitHub</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<main>
+<section class="hero">
+<canvas id="net" aria-hidden="true"></canvas>
+<div><h1>Fatima Shaikh</h1>
+<h3 aria-hidden="true">Building with <span class="word" id="word">React</span></h3>
+<p class="lead">Software Engineering student at UBIT, University of Karachi, seeking an opportunity in a software house to grow my programming and technical skills.</p>
+<a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div>
+<div class="glass"><h3>Profile snapshot</h3><div class="profile-facts">
+<div class="profile-fact"><b>Education</b>BS Software Engineering</div>
+<div class="profile-fact"><b>University</b>UBIT, University of Karachi</div>
+<div class="profile-fact"><b>Based in</b>Karachi, Pakistan</div>
+<div class="profile-fact"><b>Languages</b>English and Urdu</div>
+</div><p style="margin-top:1rem"><a href="mailto:fatimashakeel0018@gmail.com">fatimashakeel0018@gmail.com</a></p></div>
+</section>
+
+<div id="bar" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true"><div id="run"></div></div>
+<section id="about" class="reveal"><h2>About me</h2>
+<p class="lead">I am a motivated and dedicated Software Engineering student at UBIT, University of Karachi, seeking a software house opportunity where I can enhance my programming and technical skills.</p>
+<div class="profile-facts">
+<div class="glass profile-fact"><b>Location</b>Karachi, Pakistan</div>
+<div class="glass profile-fact"><b>Languages</b>English and Urdu</div>
+<div class="glass profile-fact"><b>Core strengths</b>Responsible, hardworking, fast learner, good communication, and able to work under pressure</div>
+<div class="glass profile-fact"><b>Passion</b>Software development, problem solving, and learning new technologies</div>
+</div></section>
+
+<section id="education" class="reveal"><h2>Education and journey</h2><div class="three">
+<div class="glass card"><h3>BS Software Engineering</h3><p>UBIT, University of Karachi</p><small>Currently studying</small></div>
+<div class="glass card"><h3>Intermediate</h3><p>Pre-Engineering</p><small>Grade: A+</small></div>
+<div class="glass card"><h3>Matriculation</h3><p>Science Group</p><small>Grade: A+</small></div></div></section>
+
+<section id="objectives" class="reveal"><h2>Current objective</h2><p class="lead">Seeking an entry-level opportunity in a software house to apply my programming fundamentals, learn professional development practices, and contribute as a responsible team member.</p><div class="three">
+<div class="glass card"><h3>Build useful apps</h3><p>Turn everyday problems, like planning work, into clear and simple web tools.</p></div>
+<div class="glass card"><h3>Strengthen the basics</h3><p>Keep practising programming logic and problem solving in Java.</p></div>
+<div class="glass card"><h3>Design with care</h3><p>Make interfaces that are accessible, responsive and pleasant to use.</p></div>
+<div class="glass card"><h3>Keep growing</h3><p>Learn through real projects and share the code on GitHub.</p></div></div></section>
+
+<section class="reveal two" aria-label="Toolkit"><div><h2>My toolkit, in code</h2><p class="lead">The technologies I work with.</p></div>
+<div class="scene"><div class="liquid" aria-hidden="true"></div><div class="win"><div class="winbar"><i></i><i></i><i></i><small>toolkit.ts</small></div><pre><code><span class="ln" style="--d:0.0s"><em class="k">const </em>fatima = {</span><span class="ln" style="--d:0.45s"><em class="p">  builds: </em>'web apps',</span><span class="ln" style="--d:0.9s"><em class="p">  frontend: </em>['React', 'TypeScript'],</span><span class="ln" style="--d:1.35s"><em class="p">  styling: </em>'Tailwind CSS',</span><span class="ln" style="--d:1.8s"><em class="p">  languages: </em>['Java', 'Python'],</span><span class="ln" style="--d:2.25s"><em class="p">  cms: </em>'WordPress',</span><span class="ln" style="--d:2.7s"><em class="k">};</em></span></code></pre></div><span class="float f1">React</span><span class="float f2">Python</span><span class="float f3">WordPress</span></div></section>
+
+<section id="skills" class="reveal"><h2>Skills and technologies</h2>
+<div class="chips" id="chips"></div><output id="where" aria-live="polite">Pick a skill to see where I’ve used it.</output></section>
+
+<section class="reveal"><h2>What I can build</h2><div class="three">
+<div class="glass card"><h3>Web app interfaces</h3><p>Responsive screens in React, TypeScript and Tailwind CSS.</p></div>
+<div class="glass card"><h3>Sign-in flows</h3><p>Sign-up, login, password reset and protected pages with Supabase.</p></div>
+<div class="glass card"><h3>Interactive tools</h3><p>Task boards with adding, editing and drag and drop.</p></div></div></section>
+
+<section class="reveal"><h2>Tech stack</h2><div class="three">
+<div class="glass card"><h3>Frontend</h3><p>React, TypeScript, React Router, Tailwind CSS, lucide-react</p></div>
+<div class="glass card"><h3>Languages</h3><p>TypeScript, Java, Python, HTML</p></div>
+<div class="glass card"><h3>Build tools</h3><p>Vite, npm, PostCSS, Autoprefixer, GitHub</p></div>
+<div class="glass card"><h3>CMS</h3><p>WordPress</p></div></div></section>
+
+<section class="reveal"><h2>From idea to launch</h2><p class="lead">Tap the deck to flip through the steps.</p><div class="deck"><button class="leaf" style="--c:#a63f68"><span>01</span><b>Listen</b><small>Understand the need</small></button><button class="leaf" style="--c:#8a4a8f"><span>02</span><b>Shape</b><small>Plan the screens</small></button><button class="leaf" style="--c:#6f56b5"><span>03</span><b>Code</b><small>Build and test</small></button><button class="leaf" style="--c:#b4547c"><span>04</span><b>Bloom</b><small>Share it with the world</small></button></div></section>
+
+<section class="reveal"><h2>Academic projects and practice</h2><div class="three">
+<div class="glass card"><h3>Java and C++ programs</h3><p>Basic programs using loops, arrays, strings, and functions.</p></div>
+<div class="glass card"><h3>Logic and problem solving</h3><p>Practice exercises focused on algorithms and structured problem solving.</p></div>
+<div class="glass card"><h3>Academic presentations</h3><p>Programming assignments and presentations developed for academic work.</p></div></div></section>
+
+<section id="services" class="reveal"><h2>How I can contribute</h2><div class="three">
+<div class="glass card"><h3>Java and C++ foundations</h3><p>Write and improve foundational programs using loops, arrays, strings, and functions while learning established team workflows.</p></div>
+<div class="glass card"><h3>Logic building</h3><p>Break programming tasks into manageable steps and work through structured problem-solving exercises.</p></div>
+<div class="glass card"><h3>Documentation and teamwork</h3><p>Prepare clear Word documents, Excel work, and PowerPoint presentations, and collaborate reliably with a team.</p></div></div></section>
+
+<section id="projects" class="reveal"><h2>Projects</h2><div>
+<article class="glass card"><h3>Kaban</h3><p>A private board for planning work across To do, In progress and Done.</p>
+<ul><li>Email sign-up, login and password reset with Supabase</li><li>Protected routes</li><li>Add, edit, delete and drag cards</li><li>Cards are saved in your browser</li></ul>
+<p><small>React, TypeScript, Vite, Tailwind CSS, Supabase, React Router</small></p>
+<a class="btn" href="https://github.com/fatimashakeel0018-ui/KABAN-APP" target="_blank" rel="noopener">View Kaban code</a></article>
+</div></section>
+
+<section id="github" class="reveal"><h2>GitHub activity</h2>
+<div class="glass"><h3>Featured repository</h3><p>KABAN-APP (TypeScript).</p><p style="margin-top:1rem"><a class="btn ghost" href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">Open GitHub profile</a></p></div></section>
+
+<section class="reveal"><h2>Questions and answers</h2>
+<details><summary>What have you built?</summary><p>Kaban, a private planning board.</p></details>
+<details><summary>Where are Kaban cards saved?</summary><p>In your browser, separately for each signed-in user. Supabase handles sign-in and profiles.</p></details>
+<details><summary>Can I see the code?</summary><p>Yes. The Kaban repository is public on GitHub and linked in the projects section.</p></details>
+<details><summary>What are Fatima’s academic skills?</summary><p>Java, Basic C++, problem solving, MS Word, PowerPoint, Excel, communication, teamwork, and quick learning.</p></details>
+<details><summary>How can I reach you?</summary><p>Use the contact form, or email fatimashakeel0018@gmail.com.</p></details></section>
+
+<section id="contact" class="reveal"><h2>Get in touch</h2><div class="two">
+<form id="form" class="glass"><label for="n">Your name</label><input id="n" name="name" required autocomplete="name">
+<label for="e">Your email</label><input id="e" name="email" type="email" required autocomplete="email">
+<label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea>
+<button class="btn" id="send">Send message</button><output id="status" aria-live="polite"></output></form>
+<div><p class="lead">Send me a message with the form, or use one of these contact options.</p>
+<div class="contact-list">
+<p class="glass"><b>Email:</b><br><a href="mailto:fatimashakeel0018@gmail.com" style="overflow-wrap:anywhere">fatimashakeel0018@gmail.com</a></p>
+<p class="glass"><b>Phone:</b><br><a href="tel:+923332019096">03332019096</a></p>
+<p class="glass"><b>Location:</b><br>Karachi, Pakistan</p>
+</div>
+<p style="margin-top:1rem">
+<a class="btn" href="https://www.linkedin.com/in/fatima-shaikh-bb0a82433/" target="_blank" rel="noopener">Open LinkedIn</a><a class="btn ghost" href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">GitHub</a></p></div></div></section>
+</main>
+<button class="chat-launch" id="chat-launch" type="button" aria-label="Open Fatima's AI assistant" aria-expanded="false">AI</button>
+<aside class="chat-panel" id="chat-panel" aria-label="Fatima's portfolio assistant">
+<div class="chat-head"><b>Ask Fatima's portfolio</b><button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button></div>
+<div class="chat-messages" id="chat-messages" aria-live="polite"><div class="chat-message bot">Hi! Ask me about Fatima's education, skills, academic practice, strengths, or contact details.</div></div>
+<form class="chat-form" id="chat-form"><input id="chat-input" aria-label="Your question" placeholder="Ask a question..." autocomplete="off" required><button type="submit" aria-label="Send">→</button></form>
+</aside>
+<footer><b>Fatima Shaikh</b><div><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/fatima-shaikh-bb0a82433/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:fatimashakeel0018@gmail.com">Email</a></div><small>© 2026 Fatima Shaikh</small></footer>
+<script>/* if anything below fails, keep every section visible */addEventListener('error',()=>document.querySelectorAll('.reveal').forEach(x=>x.classList.add('in')))</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// Set to a form service URL (such as Formspree) when hosting the file yourself.
+const EMAIL='fatimashakeel0018@gmail.com',FORM_ENDPOINT='https://formsubmit.co/ajax/'+EMAIL;
+
+$('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('#links').classList.toggle('open'));
+$('#links').onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)};
+
+const skills={'Java Programming':'Academic programs using loops, arrays, strings, and functions','Basic C++ Programming':'Academic programming practice','Problem Solving':'Logic-building and programming practice','MS Word':'Academic documentation','PowerPoint':'Academic presentations and assignments','Excel':'Productivity and documentation','Communication Skills':'A listed strength','Teamwork and Collaboration':'A listed competency','Quick Learning Ability':'A listed strength','React':'Kaban’s interface','TypeScript':'Kaban’s code','Tailwind CSS':'Kaban’s styling','Supabase':'Kaban’s sign-in and profiles','React Router':'Kaban’s protected pages','Python':'Part of Fatima’s toolkit','WordPress':'Part of Fatima’s toolkit'};
+for(const [k,v] of Object.entries(skills)){const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',false);b.onclick=()=>{$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#where').textContent=k+': '+v+'.'};$('#chips').append(b)}
+
+if(FORM_ENDPOINT)$('#send').textContent='Send message';
+$('#form').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),out=$('#status');
+try{if(FORM_ENDPOINT){const r=await fetch(FORM_ENDPOINT,{method:'POST',body:d,headers:{Accept:'application/json'}}),j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;e.target.reset();out.textContent='Message sent.'}
+else{await navigator.clipboard.writeText(`Hi Fatima, ${d.get('message')}\n\n${d.get('name')} (${d.get('email')})`);out.textContent='Message copied. Paste it into LinkedIn.'}}
+catch{out.textContent='Couldn’t send from here. Opening your email app. If nothing opens, write to '+EMAIL+'.';location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Portfolio message from '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+' ('+d.get('email')+')')}};
+
+$('#run').innerHTML=Object.keys(skills).map(k=>'<span>'+k+'</span>').join('').repeat(4);
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`},{passive:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const words=['Software Engineering','Java','Problem Solving','Teamwork','Quick Learning'];let w=0;
+setInterval(()=>{const o=$('#word'),n=o.cloneNode();n.textContent=words[++w%words.length];o.replaceWith(n)},2200);
+const count=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;count.unobserve(x.target);let i=0;const end=+x.target.dataset.n;x.target.textContent=0;const t=setInterval(()=>{x.target.textContent=++i;if(i>=end)clearInterval(t)},120)}));
+$$('[data-n]').forEach(b=>count.observe(b))}
+$$('.card').forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const h=$('h1'),name=h.textContent;h.setAttribute('aria-label',name);let i=0;h.innerHTML=name.split(' ').map(w=>'<span aria-hidden="true" style="animation:none">'+[...w].map(c=>`<span style="animation-delay:${i++*.05}s">${c}</span>`).join('')+'</span>').join(' ');
+const cv=$('#net'),g=cv.getContext('2d');let seen=true,mx=.5,my=.5;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+(function draw(t){requestAnimationFrame(draw);if(!seen)return;const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}g.clearRect(0,0,W,H);
+const css=getComputedStyle(cv),cols=[css.getPropertyValue('--rose'),'#9b86d6','#e59ab3'],T=(t||0)/1000;g.lineWidth=1.2;
+for(let r=0;r<3;r++){g.strokeStyle=cols[r];for(let l=0;l<16;l++){g.globalAlpha=.12+l*.018;g.beginPath();for(let x=0;x<=W+12;x+=12){const k=x/W,y=H*(.3+r*.22+(my-.5)*.12)+Math.sin(k*4+T*.7+r*2+l*.09)*H*.13+Math.sin(k*9-T*.5+l*.16+mx*3)*H*.05+l*4;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}})();
+$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-6px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+$$('.btn').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();el.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`});el.addEventListener('pointerleave',()=>el.style.translate='')})}
+$$('.btn').forEach(b=>b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('i');d.className='rip';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';b.append(d);setTimeout(()=>d.remove(),600)}));
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});$$('section').forEach(s=>spy.observe(s));
+const leaves=$$('.leaf');let front=0,busy=false;
+const lay=()=>leaves.forEach((l,i)=>{const p=(i-front+4)%4;l.style.setProperty('--p',p);l.tabIndex=p?-1:0;l.setAttribute('aria-hidden',!!p)});
+const flip=()=>{if(busy)return;busy=true;const l=leaves[front],f=document.activeElement===l;l.classList.add('out');setTimeout(()=>{front=(front+1)%4;l.classList.remove('out');lay();if(f)leaves[front].focus();busy=false},220)};
+lay();$('.deck').onclick=flip;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!$('.deck').matches(':hover,:focus-within'))flip()},1400);
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.08});$$('.reveal').forEach(s=>io.observe(s));
+if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{$('#glow').style.opacity=.7;$('#glow').style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+
+const chatLaunch=$('#chat-launch'),chatPanel=$('#chat-panel'),chatClose=$('#chat-close'),chatForm=$('#chat-form'),chatInput=$('#chat-input'),chatMessages=$('#chat-messages');
+const setChatOpen=open=>{chatPanel.classList.toggle('open',open);chatLaunch.setAttribute('aria-expanded',String(open));if(open)chatInput.focus()};
+chatLaunch.onclick=()=>setChatOpen(!chatPanel.classList.contains('open'));
+chatClose.onclick=()=>setChatOpen(false);
+chatForm.onsubmit=e=>{
+e.preventDefault();const question=chatInput.value.trim();if(!question)return;
+const user=document.createElement('div');user.className='chat-message user';user.textContent=question;chatMessages.append(user);
+const q=question.toLowerCase();let answer;
+if(/contact|email|phone|reach/.test(q))answer='You can email fatimashakeel0018@gmail.com or call 03332019096. Fatima is based in Karachi, Pakistan.';
+else if(/educat|degree|university|stud(y|ying)|ubit/.test(q))answer='Fatima is studying BS Software Engineering at UBIT, University of Karachi. She completed Intermediate in Pre-Engineering and Matriculation in Science Group, both with A+.';
+else if(/kaban|kanban|project/.test(q))answer='Kaban is Fatima’s project: a private planning board with Supabase sign-up, login, password recovery, protected routes, and card management. Her academic practice also includes Java and C++ programs, logic-building tasks, presentations, and programming assignments.';
+else if(/skill|java|c\+\+|python|wordpress|technology|stack/.test(q))answer='Fatima’s listed skills include Java, Basic C++, problem solving, MS Word, PowerPoint, Excel, communication, teamwork, and quick learning. Her portfolio also features web technologies used in her Kaban project.';
+else if(/language|urdu|english/.test(q))answer='Fatima speaks English and Urdu.';
+else if(/service|contribut|job|opportun/.test(q))answer='Fatima is seeking an entry-level software house opportunity. She can contribute foundational Java and C++ programming, logic building, documentation and presentations, and teamwork while continuing to learn.';
+else if(/about|summary|objective|strength/.test(q))answer='Fatima is a motivated and dedicated Software Engineering student at UBIT, University of Karachi. Her strengths include being responsible and hardworking, quick to learn, good communication, passion for software development, and working under pressure. She is seeking a software house opportunity.';
+else answer='Fatima is a BS Software Engineering student at UBIT, University of Karachi, seeking a software house opportunity. Ask me about her education, skills, strengths, academic practice, Kaban project, or contact details.';
+const bot=document.createElement('div');bot.className='chat-message bot';bot.textContent=answer;chatMessages.append(bot);chatInput.value='';chatMessages.scrollTop=chatMessages.scrollHeight};
+addEventListener('keydown',e=>{if(e.key==='Escape')setChatOpen(false)});
+</script>
+</body>
+</html>

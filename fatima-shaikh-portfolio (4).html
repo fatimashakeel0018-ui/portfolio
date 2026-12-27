@@ -34,9 +34,6 @@ section,footer{max-width:68rem;margin:auto;padding:5rem 1rem}
 .btn{display:inline-block;border:1px solid var(--rose);border-radius:99px;padding:.7rem 1.5rem;margin:0 .5rem .5rem 0;font:700 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer;background:var(--rose);color:var(--on);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px var(--rose)}.ghost{background:transparent;color:var(--ink)}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:1.5rem;backdrop-filter:blur(14px);padding:1.5rem}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.col{min-height:11rem;border-radius:1rem;background:var(--line);padding:.5rem;font-size:.85rem}
-.task{display:block;width:100%;margin-top:.5rem;padding:.7rem .4rem;border:0;border-radius:.7rem;background:var(--bg);color:var(--ink);font:500 .85rem Manrope,sans-serif;cursor:grab;transition:transform .2s}.task:hover{transform:rotate(-2deg) scale(1.04)}
 small{color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .chips button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:99px;padding:.6rem 1.2rem;margin:0 .4rem .6rem 0;font:500 1rem Manrope,sans-serif;cursor:pointer;transition:.2s}
@@ -62,7 +59,6 @@ details{border-bottom:1px solid var(--line);padding:1rem 0}summary{cursor:pointe
 .hero{position:relative;isolation:isolate}#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;animation:none;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);width:100vw;left:calc(50% - 50vw)}
 h1 span{display:inline-block;animation:letter .9s cubic-bezier(.16,1,.3,1) both;white-space:pre}@keyframes letter{from{opacity:0;translate:0 .5em;filter:blur(8px)}}
 .card{position:relative;overflow:hidden}.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(16rem circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--rose) 16%,transparent),transparent 70%);opacity:0;transition:opacity .35s}.card:hover::after{opacity:1}
-.task:hover{transform:translateY(-2px)}
 .reveal{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
 body{font-size:1.0625rem;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1{font-size:clamp(3.6rem,10vw,7.4rem);line-height:1;letter-spacing:-.035em}h2{font-size:clamp(2.2rem,5.5vw,3.6rem);text-wrap:balance}
@@ -107,30 +103,54 @@ nav ul a.on{background:var(--rose);color:var(--on)}
 .leaf::after{content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);animation:gleam 5s ease-in-out infinite}@keyframes gleam{from{translate:-60% 0}60%,to{translate:60% 0}}
 .leaf.out{transform:translateX(-75%) rotate(-14deg);z-index:6}
 .deck{overflow-x:clip}@media(max-width:760px){.leaf{left:40%;width:min(15rem,62%);margin-left:calc(min(15rem,62%)/-2)}}
+.profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.profile-fact{padding:1.2rem}.profile-fact b{display:block;color:var(--rose);margin-bottom:.25rem}
+.contact-list{display:grid;gap:.8rem}.contact-list a,.contact-list p{margin:0}.contact-list .glass{padding:1rem}
+.chat-launch{position:fixed;right:1.25rem;bottom:1.25rem;z-index:20;width:3.8rem;height:3.8rem;border-radius:50%;border:0;background:linear-gradient(135deg,var(--rose),#7c58b0);color:#fff;font-size:1.45rem;box-shadow:0 16px 35px -12px var(--rose);cursor:pointer}
+.chat-panel{position:fixed;right:1.25rem;bottom:5.8rem;z-index:21;width:min(23rem,calc(100vw - 2rem));height:min(34rem,calc(100vh - 8rem));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:1.5rem;background:var(--glass);backdrop-filter:blur(24px);box-shadow:0 24px 60px -20px #22121f;transform:translateY(1rem) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+.chat-panel.open{transform:none;opacity:1;pointer-events:auto}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-bottom:1px solid var(--line)}.chat-head b{font-family:Fraunces,serif}.chat-close{width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:var(--line);color:var(--ink);cursor:pointer}
+.chat-messages{flex:1;overflow:auto;padding:1rem}.chat-message{max-width:86%;margin:.55rem 0;padding:.7rem .85rem;border-radius:1rem;font-size:.92rem;line-height:1.45}.chat-message.bot{background:var(--lav);border-bottom-left-radius:.25rem}.chat-message.user{margin-left:auto;background:var(--rose);color:var(--on);border-bottom-right-radius:.25rem}
+.chat-form{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--line)}.chat-form input{min-width:0}.chat-form button{flex:none;width:3rem;border:0;border-radius:.8rem;background:var(--rose);color:var(--on);cursor:pointer}
+@media(max-width:760px){.profile-facts{grid-template-columns:1fr}.chat-launch{right:.8rem;bottom:.8rem}.chat-panel{right:.8rem;bottom:5.2rem}}
 </style>
 </head>
 <body>
 <div class="blob"></div><div class="blob"></div><div id="glow"></div>
 <nav aria-label="Main"><b>Fatima Shaikh</b>
 <button id="menu" class="btn ghost" aria-expanded="false" aria-controls="links">Menu</button>
-<ul id="links"><li><a href="#about">About</a></li><li><a href="#objectives">Objectives</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#github">GitHub</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<ul id="links"><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#objectives">Objective</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Contribution</a></li><li><a href="#projects">Projects</a></li><li><a href="#github">GitHub</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <main>
 <section class="hero">
 <canvas id="net" aria-hidden="true"></canvas>
 <div><h1>Fatima Shaikh</h1>
 <h3 aria-hidden="true">Building with <span class="word" id="word">React</span></h3>
-<p class="lead">I build web apps with React and TypeScript, and I also work with Java, Python and WordPress.</p>
+<p class="lead">Software Engineering student at UBIT, University of Karachi, seeking an opportunity in a software house to grow my programming and technical skills.</p>
 <a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div>
-<div class="glass"><h3>Try a mini Kaban</h3><small>Drag a card, or tap it to move it along.</small>
-<div class="cols" id="board" style="margin-top:1rem"><div class="col">To do<button class="task" draggable="true">Say hello</button><button class="task" draggable="true">View code</button></div><div class="col">In progress<button class="task" draggable="true">Keep learning</button></div><div class="col">Done<button class="task" draggable="true">Build Kaban</button></div></div></div>
+<div class="glass"><h3>Profile snapshot</h3><div class="profile-facts">
+<div class="profile-fact"><b>Education</b>BS Software Engineering</div>
+<div class="profile-fact"><b>University</b>UBIT, University of Karachi</div>
+<div class="profile-fact"><b>Based in</b>Karachi, Pakistan</div>
+<div class="profile-fact"><b>Languages</b>English and Urdu</div>
+</div><p style="margin-top:1rem"><a href="mailto:fatimashakeel0018@gmail.com">fatimashakeel0018@gmail.com</a></p></div>
 </section>
 
 <div id="bar" aria-hidden="true"></div>
 <div class="marquee" aria-hidden="true"><div id="run"></div></div>
 <section id="about" class="reveal"><h2>About me</h2>
-<p class="lead">My featured project is Kaban, a board app with sign-up, login and password recovery.</p></section>
+<p class="lead">I am a motivated and dedicated Software Engineering student at UBIT, University of Karachi, seeking a software house opportunity where I can enhance my programming and technical skills.</p>
+<div class="profile-facts">
+<div class="glass profile-fact"><b>Location</b>Karachi, Pakistan</div>
+<div class="glass profile-fact"><b>Languages</b>English and Urdu</div>
+<div class="glass profile-fact"><b>Core strengths</b>Responsible, hardworking, fast learner, good communication, and able to work under pressure</div>
+<div class="glass profile-fact"><b>Passion</b>Software development, problem solving, and learning new technologies</div>
+</div></section>
 
-<section id="objectives" class="reveal"><h2>My objectives</h2><div class="three">
+<section id="education" class="reveal"><h2>Education and journey</h2><div class="three">
+<div class="glass card"><h3>BS Software Engineering</h3><p>UBIT, University of Karachi</p><small>Currently studying</small></div>
+<div class="glass card"><h3>Intermediate</h3><p>Pre-Engineering</p><small>Grade: A+</small></div>
+<div class="glass card"><h3>Matriculation</h3><p>Science Group</p><small>Grade: A+</small></div></div></section>
+
+<section id="objectives" class="reveal"><h2>Current objective</h2><p class="lead">Seeking an entry-level opportunity in a software house to apply my programming fundamentals, learn professional development practices, and contribute as a responsible team member.</p><div class="three">
 <div class="glass card"><h3>Build useful apps</h3><p>Turn everyday problems, like planning work, into clear and simple web tools.</p></div>
 <div class="glass card"><h3>Strengthen the basics</h3><p>Keep practising programming logic and problem solving in Java.</p></div>
 <div class="glass card"><h3>Design with care</h3><p>Make interfaces that are accessible, responsive and pleasant to use.</p></div>
@@ -141,8 +161,6 @@ nav ul a.on{background:var(--rose);color:var(--on)}
 
 <section id="skills" class="reveal"><h2>Skills and technologies</h2>
 <div class="chips" id="chips"></div><output id="where" aria-live="polite">Pick a skill to see where I’ve used it.</output></section>
-
-<div id="extra"></div>
 
 <section class="reveal"><h2>What I can build</h2><div class="three">
 <div class="glass card"><h3>Web app interfaces</h3><p>Responsive screens in React, TypeScript and Tailwind CSS.</p></div>
@@ -157,6 +175,16 @@ nav ul a.on{background:var(--rose);color:var(--on)}
 
 <section class="reveal"><h2>From idea to launch</h2><p class="lead">Tap the deck to flip through the steps.</p><div class="deck"><button class="leaf" style="--c:#a63f68"><span>01</span><b>Listen</b><small>Understand the need</small></button><button class="leaf" style="--c:#8a4a8f"><span>02</span><b>Shape</b><small>Plan the screens</small></button><button class="leaf" style="--c:#6f56b5"><span>03</span><b>Code</b><small>Build and test</small></button><button class="leaf" style="--c:#b4547c"><span>04</span><b>Bloom</b><small>Share it with the world</small></button></div></section>
 
+<section class="reveal"><h2>Academic projects and practice</h2><div class="three">
+<div class="glass card"><h3>Java and C++ programs</h3><p>Basic programs using loops, arrays, strings, and functions.</p></div>
+<div class="glass card"><h3>Logic and problem solving</h3><p>Practice exercises focused on algorithms and structured problem solving.</p></div>
+<div class="glass card"><h3>Academic presentations</h3><p>Programming assignments and presentations developed for academic work.</p></div></div></section>
+
+<section id="services" class="reveal"><h2>How I can contribute</h2><div class="three">
+<div class="glass card"><h3>Java and C++ foundations</h3><p>Write and improve foundational programs using loops, arrays, strings, and functions while learning established team workflows.</p></div>
+<div class="glass card"><h3>Logic building</h3><p>Break programming tasks into manageable steps and work through structured problem-solving exercises.</p></div>
+<div class="glass card"><h3>Documentation and teamwork</h3><p>Prepare clear Word documents, Excel work, and PowerPoint presentations, and collaborate reliably with a team.</p></div></div></section>
+
 <section id="projects" class="reveal"><h2>Projects</h2><div>
 <article class="glass card"><h3>Kaban</h3><p>A private board for planning work across To do, In progress and Done.</p>
 <ul><li>Email sign-up, login and password reset with Supabase</li><li>Protected routes</li><li>Add, edit, delete and drag cards</li><li>Cards are saved in your browser</li></ul>
@@ -164,44 +192,47 @@ nav ul a.on{background:var(--rose);color:var(--on)}
 <a class="btn" href="https://github.com/fatimashakeel0018-ui/KABAN-APP" target="_blank" rel="noopener">View Kaban code</a></article>
 </div></section>
 
-<section class="reveal"><h2>How Kaban works</h2><ol class="three" style="padding:0;list-style-position:inside">
-<li class="glass"><b>Sign up</b><br>Create an account with email.</li><li class="glass"><b>Confirm and log in</b><br>Protected pages keep the board private.</li><li class="glass"><b>Plan</b><br>Add cards and details.</li><li class="glass"><b>Finish</b><br>Drag each card to Done.</li></ol></section>
-
 <section id="github" class="reveal"><h2>GitHub activity</h2>
-<div class="glass"><h3>Featured repository</h3><p>KABAN-APP (TypeScript).</p><small>Checked 26 December 2026.</small><p style="margin-top:1rem"><a class="btn ghost" href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">Open GitHub profile</a></p></div></section>
+<div class="glass"><h3>Featured repository</h3><p>KABAN-APP (TypeScript).</p><p style="margin-top:1rem"><a class="btn ghost" href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">Open GitHub profile</a></p></div></section>
 
 <section class="reveal"><h2>Questions and answers</h2>
 <details><summary>What have you built?</summary><p>Kaban, a private planning board.</p></details>
 <details><summary>Where are Kaban cards saved?</summary><p>In your browser, separately for each signed-in user. Supabase handles sign-in and profiles.</p></details>
 <details><summary>Can I see the code?</summary><p>Yes. The Kaban repository is public on GitHub and linked in the projects section.</p></details>
-<details><summary>How can I reach you?</summary><p>Use the contact form, or email fatimashaikh0018@gmail.com.</p></details></section>
+<details><summary>What are Fatima’s academic skills?</summary><p>Java, Basic C++, problem solving, MS Word, PowerPoint, Excel, communication, teamwork, and quick learning.</p></details>
+<details><summary>How can I reach you?</summary><p>Use the contact form, or email fatimashakeel0018@gmail.com.</p></details></section>
 
 <section id="contact" class="reveal"><h2>Get in touch</h2><div class="two">
 <form id="form" class="glass"><label for="n">Your name</label><input id="n" name="name" required autocomplete="name">
 <label for="e">Your email</label><input id="e" name="email" type="email" required autocomplete="email">
 <label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea>
 <button class="btn" id="send">Send message</button><output id="status" aria-live="polite"></output></form>
-<div><p class="lead">Send me a message with the form, or email me at <a href="mailto:fatimashaikh0018@gmail.com" style="overflow-wrap:anywhere">fatimashaikh0018@gmail.com</a>.</p>
-<a class="btn" href="https://www.linkedin.com/in/fatima-shaikh-bb0a82433/" target="_blank" rel="noopener">Open LinkedIn</a><a class="btn ghost" href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">GitHub</a></div></div></section>
+<div><p class="lead">Send me a message with the form, or use one of these contact options.</p>
+<div class="contact-list">
+<p class="glass"><b>Email:</b><br><a href="mailto:fatimashakeel0018@gmail.com" style="overflow-wrap:anywhere">fatimashakeel0018@gmail.com</a></p>
+<p class="glass"><b>Phone:</b><br><a href="tel:+923332019096">03332019096</a></p>
+<p class="glass"><b>Location:</b><br>Karachi, Pakistan</p>
+</div>
+<p style="margin-top:1rem">
+<a class="btn" href="https://www.linkedin.com/in/fatima-shaikh-bb0a82433/" target="_blank" rel="noopener">Open LinkedIn</a><a class="btn ghost" href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">GitHub</a></p></div></div></section>
 </main>
-<footer><b>Fatima Shaikh</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/fatima-shaikh-bb0a82433/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:fatimashaikh0018@gmail.com">Email</a></div><small>© 2026 Fatima Shaikh</small></footer>
+<button class="chat-launch" id="chat-launch" type="button" aria-label="Open Fatima's AI assistant" aria-expanded="false">AI</button>
+<aside class="chat-panel" id="chat-panel" aria-label="Fatima's portfolio assistant">
+<div class="chat-head"><b>Ask Fatima's portfolio</b><button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button></div>
+<div class="chat-messages" id="chat-messages" aria-live="polite"><div class="chat-message bot">Hi! Ask me about Fatima's education, skills, academic practice, strengths, or contact details.</div></div>
+<form class="chat-form" id="chat-form"><input id="chat-input" aria-label="Your question" placeholder="Ask a question..." autocomplete="off" required><button type="submit" aria-label="Send">→</button></form>
+</aside>
+<footer><b>Fatima Shaikh</b><div><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://github.com/fatimashakeel0018-ui" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/fatima-shaikh-bb0a82433/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:fatimashakeel0018@gmail.com">Email</a></div><small>© 2026 Fatima Shaikh</small></footer>
 <script>/* if anything below fails, keep every section visible */addEventListener('error',()=>document.querySelectorAll('.reveal').forEach(x=>x.classList.add('in')))</script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// Add real entries here; each section appears only when it has some.
-const extra={Education:[],Experience:[],Certifications:[]};
-for(const [title,items] of Object.entries(extra)){if(!items.length)continue;const s=document.createElement('section');s.innerHTML='<h2>'+title+'</h2>'+items.map(t=>'<p class="glass">'+t+'</p>').join('');$('#extra').append(s)}
 // Set to a form service URL (such as Formspree) when hosting the file yourself.
-const EMAIL='fatimashaikh0018@gmail.com',FORM_ENDPOINT='https://formsubmit.co/ajax/'+EMAIL;
+const EMAIL='fatimashakeel0018@gmail.com',FORM_ENDPOINT='https://formsubmit.co/ajax/'+EMAIL;
 
 $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('#links').classList.toggle('open'));
 $('#links').onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)};
 
-let drag;
-$$('.task').forEach(t=>{t.ondragstart=e=>{drag=t;e.dataTransfer.setData('text/plain',t.textContent)};t.onclick=()=>{const c=$$('.col');c[(c.indexOf(t.parentNode)+1)%3].append(t);t.focus()}});
-$$('.col').forEach(c=>{c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();if(drag)c.append(drag)}});
-
-const skills={'React':'Kaban’s interface','TypeScript':'Kaban’s code','Tailwind CSS':'Kaban’s styling','Vite':'Kaban’s build tool','Supabase':'Kaban’s sign-in and profiles','React Router':'Kaban’s pages and protected routes','Java':'Part of my toolkit','Python':'Part of my toolkit','WordPress':'Part of my toolkit'};
+const skills={'Java Programming':'Academic programs using loops, arrays, strings, and functions','Basic C++ Programming':'Academic programming practice','Problem Solving':'Logic-building and programming practice','MS Word':'Academic documentation','PowerPoint':'Academic presentations and assignments','Excel':'Productivity and documentation','Communication Skills':'A listed strength','Teamwork and Collaboration':'A listed competency','Quick Learning Ability':'A listed strength','React':'Kaban’s interface','TypeScript':'Kaban’s code','Tailwind CSS':'Kaban’s styling','Supabase':'Kaban’s sign-in and profiles','React Router':'Kaban’s protected pages','Python':'Part of Fatima’s toolkit','WordPress':'Part of Fatima’s toolkit'};
 for(const [k,v] of Object.entries(skills)){const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',false);b.onclick=()=>{$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#where').textContent=k+': '+v+'.'};$('#chips').append(b)}
 
 if(FORM_ENDPOINT)$('#send').textContent='Send message';
@@ -213,7 +244,7 @@ catch{out.textContent='Couldn’t send from here. Opening your email app. If not
 $('#run').innerHTML=Object.keys(skills).map(k=>'<span>'+k+'</span>').join('').repeat(4);
 addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`},{passive:true});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-const words=['React','TypeScript','Java','Python','WordPress'];let w=0;
+const words=['Software Engineering','Java','Problem Solving','Teamwork','Quick Learning'];let w=0;
 setInterval(()=>{const o=$('#word'),n=o.cloneNode();n.textContent=words[++w%words.length];o.replaceWith(n)},2200);
 const count=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;count.unobserve(x.target);let i=0;const end=+x.target.dataset.n;x.target.textContent=0;const t=setInterval(()=>{x.target.textContent=++i;if(i>=end)clearInterval(t)},120)}));
 $$('[data-n]').forEach(b=>count.observe(b))}
@@ -237,6 +268,25 @@ lay();$('.deck').onclick=flip;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!$('.deck').matches(':hover,:focus-within'))flip()},1400);
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.08});$$('.reveal').forEach(s=>io.observe(s));
 if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{$('#glow').style.opacity=.7;$('#glow').style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+
+const chatLaunch=$('#chat-launch'),chatPanel=$('#chat-panel'),chatClose=$('#chat-close'),chatForm=$('#chat-form'),chatInput=$('#chat-input'),chatMessages=$('#chat-messages');
+const setChatOpen=open=>{chatPanel.classList.toggle('open',open);chatLaunch.setAttribute('aria-expanded',String(open));if(open)chatInput.focus()};
+chatLaunch.onclick=()=>setChatOpen(!chatPanel.classList.contains('open'));
+chatClose.onclick=()=>setChatOpen(false);
+chatForm.onsubmit=e=>{
+e.preventDefault();const question=chatInput.value.trim();if(!question)return;
+const user=document.createElement('div');user.className='chat-message user';user.textContent=question;chatMessages.append(user);
+const q=question.toLowerCase();let answer;
+if(/contact|email|phone|reach/.test(q))answer='You can email fatimashakeel0018@gmail.com or call 03332019096. Fatima is based in Karachi, Pakistan.';
+else if(/educat|degree|university|stud(y|ying)|ubit/.test(q))answer='Fatima is studying BS Software Engineering at UBIT, University of Karachi. She completed Intermediate in Pre-Engineering and Matriculation in Science Group, both with A+.';
+else if(/kaban|kanban|project/.test(q))answer='Kaban is Fatima’s project: a private planning board with Supabase sign-up, login, password recovery, protected routes, and card management. Her academic practice also includes Java and C++ programs, logic-building tasks, presentations, and programming assignments.';
+else if(/skill|java|c\+\+|python|wordpress|technology|stack/.test(q))answer='Fatima’s listed skills include Java, Basic C++, problem solving, MS Word, PowerPoint, Excel, communication, teamwork, and quick learning. Her portfolio also features web technologies used in her Kaban project.';
+else if(/language|urdu|english/.test(q))answer='Fatima speaks English and Urdu.';
+else if(/service|contribut|job|opportun/.test(q))answer='Fatima is seeking an entry-level software house opportunity. She can contribute foundational Java and C++ programming, logic building, documentation and presentations, and teamwork while continuing to learn.';
+else if(/about|summary|objective|strength/.test(q))answer='Fatima is a motivated and dedicated Software Engineering student at UBIT, University of Karachi. Her strengths include being responsible and hardworking, quick to learn, good communication, passion for software development, and working under pressure. She is seeking a software house opportunity.';
+else answer='Fatima is a BS Software Engineering student at UBIT, University of Karachi, seeking a software house opportunity. Ask me about her education, skills, strengths, academic practice, Kaban project, or contact details.';
+const bot=document.createElement('div');bot.className='chat-message bot';bot.textContent=answer;chatMessages.append(bot);chatInput.value='';chatMessages.scrollTop=chatMessages.scrollHeight};
+addEventListener('keydown',e=>{if(e.key==='Escape')setChatOpen(false)});
 </script>
 </body>
 </html>
